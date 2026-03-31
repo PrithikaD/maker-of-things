@@ -1,0 +1,31 @@
+/* ─── Tailwind v4 entry point ──────────────────────────────────────────────
+   In Tailwind v4, all you need here is this one import.
+   It pulls in every utility class (flex, text-sm, bg-white, etc.)
+   via the PostCSS plugin configured in postcss.config.mjs.
+   There is no tailwind.config.js in v4 — configuration lives in this file
+   using @theme blocks if you want custom values. ─────────────────────────── */
+@import "tailwindcss";
+
+/* ─── Custom design tokens ─────────────────────────────────────────────────
+   @theme lets you define CSS variables that Tailwind will turn into utility
+   classes. For example, --color-cream below becomes bg-cream, text-cream, etc.
+   --font-serif becomes font-serif. ───────────────────────────────────────── */
+@theme {
+  /* Off-white background — the hallmark of newsletter-style sites */
+  --color-cream: #f9f6f0;
+
+  /* Muted ink color for body text — softer than pure black */
+  --color-ink: #1a1a1a;
+
+  /* Lighter gray for secondary text (industry tags, dates, etc.) */
+  --color-muted: #6b6b6b;
+
+  /* Thin rule color between entries */
+  --color-rule: #e5e0d8;
+
+  /* Serif font stack for headings and startup names */
+  --font-serif: Georgia, "Times New Roman", serif;
+
+  /* Mono font stack for issue numbers */
+  --font-mono: "Courier New", Courier, monospace;
+}
