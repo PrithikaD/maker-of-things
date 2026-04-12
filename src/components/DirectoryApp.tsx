@@ -182,12 +182,12 @@ function HomePage({ industries, onSelectIndustry }: {
         <h1 style={{
           fontFamily: "'Instrument Serif', serif",
           fontSize: 56, fontWeight: 400, margin: 0, lineHeight: 1.1, color: "#111",
-        }}>maker of things</h1>
+        }}>Maker of Things</h1>
         <p style={{
           fontFamily: "'JetBrains Mono', monospace",
           fontSize: 12, color: "#888", marginTop: 16,
           letterSpacing: "0.1em", textTransform: "uppercase",
-        }}>a curated directory of frontier startups</p>
+        }}>A curated directory of frontier startups</p>
       </div>
 
       <div style={{
