@@ -180,7 +180,7 @@ export default function StartupCard({ startup, index }: Props) {
                 <iframe
                   src={ytEmbed}
                   title={`${startup.name} on YouTube`}
-                  // allow= grants the specific browser permissions YouTube needs
+                  loading="lazy"
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="w-full h-full"
