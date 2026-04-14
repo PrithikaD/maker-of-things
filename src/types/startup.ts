@@ -8,7 +8,7 @@ export type Startup = {
   stage: string;
   investors: string[];
   whatTheyDo: string;
-  industry: string[]; // array of industry page IDs (relation)
+  industry: string[]; // array of industry labels
   howItWorks: string;
   competitors: string[];
   youtubeLink: string;

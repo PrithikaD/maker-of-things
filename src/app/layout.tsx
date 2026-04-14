@@ -5,44 +5,44 @@
 //   - It renders once and stays mounted across page navigations
 //   - All child pages are injected where {children} appears
 
-// Import the Metadata type so TypeScript can check our metadata object shape
 import type { Metadata } from "next";
+import { DM_Sans, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 
-// Import our global stylesheet — this is how Tailwind's utility classes
-// get loaded into the browser. Without this import, no styles would apply.
 import "./globals.css";
 
-// ─── Page metadata ────────────────────────────────────────────────────────
-// Next.js reads this exported object and turns it into <title> and <meta> tags
-// in the HTML <head>. You never manually write <title> in the root layout.
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  variable: "--font-instrument-serif",
+  weight: ["400"],
+  style: ["normal", "italic"],
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  variable: "--font-dm-sans",
+});
+
+const jetBrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+});
+
 export const metadata: Metadata = {
   title: "Maker of Things",
   description: "A curated newsletter of startups worth knowing.",
 };
 
-// ─── RootLayout component ─────────────────────────────────────────────────
-// This is a Server Component by default (no "use client" at the top).
-// Server Components run only on the server — they can't use hooks or browser APIs.
-//
-// Props:
-//   children — whatever page or nested layout is currently being visited.
-//              Next.js passes this automatically; you never call RootLayout yourself.
 export default function RootLayout({
   children,
 }: {
-  children: React.ReactNode; // ReactNode = anything React can render (JSX, string, null, etc.)
+  children: React.ReactNode;
 }) {
   return (
-    // lang="en" tells browsers and screen readers this is an English page
-    <html lang="en">
-      {/*
-        bg-cream   → sets background to our custom --color-cream (#f9f6f0) from globals.css
-        text-ink   → sets default text color to our custom --color-ink (#1a1a1a)
-        min-h-screen → makes the body at least as tall as the viewport
-        antialiased  → a Tailwind class that smooths font rendering on most screens
-      */}
-      <body className="bg-cream text-ink min-h-screen antialiased">
-        {/* children is the current page's content — injected here by Next.js */}
+    <html
+      lang="en"
+      className={`${instrumentSerif.variable} ${dmSans.variable} ${jetBrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-cream font-sans text-ink antialiased">
         {children}
       </body>
     </html>

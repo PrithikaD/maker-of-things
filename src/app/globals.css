@@ -24,8 +24,27 @@
   --color-rule: #e5e0d8;
 
   /* Serif font stack for headings and startup names */
-  --font-serif: Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-instrument-serif);
+
+  --font-sans: var(--font-dm-sans);
 
   /* Mono font stack for issue numbers */
-  --font-mono: "Courier New", Courier, monospace;
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+html {
+  background: var(--color-cream);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(26, 26, 26, 0.12);
 }
